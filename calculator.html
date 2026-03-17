@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <div class="calc-card">
+        <h1>Калькулятор</h1>
+        <form method="post">
+            <input type="number" step="any" name="num1" placeholder="Число 1" required>
+            
+            <select name="operation">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            
+            <input type="number" step="any" name="num2" placeholder="Число 2" required>
+            
+            <button type="submit">Посчитать</button>
+        </form>
+
+        {% if result is not none %}
+        <div class="result">
+            <p>Результат: <strong>{{ result }}</strong></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+

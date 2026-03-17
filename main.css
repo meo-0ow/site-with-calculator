@@ -1,0 +1,165 @@
+/* Общие настройки */
+• {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Более чистый шрифт */
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); /* Нежный сине-голубой градиент */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333; /* Темный текст */
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Карточка калькулятора */
+.calculator-card {
+    background: #ffffff; /* Чисто белый фон */
+    padding: 35px; /* Немного уменьшил padding */
+    border-radius: 18px; /* Скругленные углы */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* Мягкая тень */
+    width: 100%;
+    max-width: 380px; /* Чуть уже */
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 26px;
+    color: #4a4a4a;
+    margin-bottom: 8px;
+    font-weight: 700; /* Более жирный заголовок */
+}
+
+.header p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+/* Группы полей ввода */
+.input-group {
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 15px; /* Удобный размер */
+    border: 1px solid #dcdcdc; /* Более тонкая и светлая рамка */
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #fcfcfc; /* Очень светлый фон поля */
+}
+
+input:focus, select:focus {
+    border-color: #5ab9ea; /* Синяя рамка при фокусе */
+    box-shadow: 0 0 0 3px rgba(90, 185, 234, 0.2); /* Мягкая синяя тень при фокусе */
+}
+
+/* Стиль для select */
+select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.421%22%20height%3D%22292.421%22%3E%3Cpath%20fill%3D%22%23999%22%20d%3D%22M146.211%20198.421L12.211%2064.421c-4.166-4.165-10.917-4.165-15.083%200c-4.166%204.166-4.166%2010.917%200%2015.083l134%20134c4.166%204.166%2010.917%204.166%2015.083%200l134-134c4.166-4.166%204.166-10.917%200-15.083c-4.166-4.166-10.917-4.166-15.083%200L146.211%20198.421z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 10px; /* Немного меньше стрелка */
+    padding-right: 35px; /* Место для стрелки */
+    color: #555; /* Цвет текста в select */
+}
+
+/* Кнопка */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #6dd5ed, #2193b0); /* Яркий бирюзовый градиент */
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    margin-top: 15px; /* Больше отступ сверху */
+    letter-spacing: 0.5px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(33, 147, 176, 0.3); /* Тень в цвет кнопки */
+    background: linear-gradient(to right, #4bc0d9, #1a7b93); /* Чуть темнее при наведении */
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(33, 147, 176, 0.2);
+}
+
+/* Блок с результатом */
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e6f7ff; /* Очень светлый голубой фон для результата */
+    border-radius: 12px;
+    border-left: 5px solid #2193b0; /* Цвет полоски совпадает с цветом кнопки */
+    animation: fadeIn 0.6s ease-out;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08); /* Легкая тень */
+}
+
+.result-label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #999;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    font-size: 30px;
+    font-weight: 700; /* Более жирный результат */
+    color: #2193b0; /* Цвет результата в цвет кнопки */
+    word-break: break-all;
+}
+
+/* Анимация появления результата */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    .calculator-card {
+        margin: 15px;
+        padding: 25px;
+    }
+    .header h1 {
+        font-size: 24px;
+    }
+    .header p {
+        font-size: 12px;
+    }
+    input, select {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+    .btn-submit {
+        font-size: 16px;
+        padding: 12px;
+    }
+    .result-value {
+        font-size: 26px;
+    }
+}
